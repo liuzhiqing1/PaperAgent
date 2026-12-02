@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperAgent · 论文工作台</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/" aria-label="PaperAgent 首页"><span class="brand-mark">P</span><span>PaperAgent<small>论文工作台</small></span></a>
+    <button id="new-session" class="primary new-session">＋ 新建会话</button>
+    <nav aria-label="工作台导航"><button id="show-chat" class="nav-button active">问答空间</button><button id="show-library" class="nav-button">论文库 <span id="paper-count">0</span></button></nav>
+    <div class="sidebar-label">最近会话</div>
+    <ol id="session-list" class="session-list"></ol>
+    <div class="sidebar-footer"><span class="status-dot"></span> 本地工作空间<small id="model-label">正在连接…</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><button id="toggle-sidebar" class="secondary" aria-controls="sidebar" aria-expanded="true" title="收起会话栏">☰</button><div><span class="eyebrow">WORKSPACE</span><h1 id="page-title">问答空间</h1></div><div><button id="delete-session" class="delete-session" hidden>删除会话</button><span id="corpus-status" class="badge">正在检查论文库</span></div></header>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <section id="chat-view" class="chat-view">
+      <details id="session-metrics" class="session-metrics" hidden><summary id="session-metrics-summary">会话用量与上下文</summary><div id="session-metrics-content"></div></details>
+      <div id="conversation" class="conversation" aria-live="polite">
+        <div class="welcome"><span class="eyebrow">从一个问题开始</span><h2>读论文，也把问题问清楚。</h2><p>理解基础概念，追问论文方法，回到原文核对依据。</p><div class="suggestions"><button data-question="RAG 是什么？">理解一个概念 <span>RAG 是什么？ ↗</span></button><button data-question="Self-RAG 的核心贡献是什么？">读懂一篇论文 <span>Self-RAG 的核心贡献是什么？ ↗</span></button></div></div>
+      </div>
+      <form id="composer" class="composer"><label class="sr-only" for="question">输入问题</label><textarea id="question" rows="3" maxlength="12000" placeholder="输入问题，也可以接着上一轮追问…" required></textarea><div class="composer-bottom"><label class="online-mode" title="开启后可以搜索 arXiv；要求下载并导入时才保存原文。"><input id="online-enabled" type="checkbox" role="switch"><span id="mode-label">本地模式</span></label><span id="composer-hint">Enter 发送 · Shift + Enter 换行</span><button id="send" class="primary" type="submit">发送 ↑</button></div></form>
+    </section>
+    <section id="library-view" class="library-view" hidden>
+      <div class="library-intro"><div><h2>让论文留在你的工作空间</h2><p>保留原始文件，在回答中查看引用，随时回到全文。</p></div><button id="rebuild" class="secondary">更新检索索引</button></div>
+      <label id="dropzone" class="dropzone" for="upload"><strong>＋ 导入文档</strong><span>选择或拖入 PDF、Markdown、TXT · 单个文件最多 50 MB</span><input id="upload" type="file" accept=".pdf,.md,.txt" multiple></label>
+      <div class="library-toolbar"><h3 id="library-heading">全部文档</h3><label><span class="sr-only">按标题搜索论文</span><input id="paper-search" type="search" placeholder="按标题搜索…"></label></div>
+      <div id="import-jobs" aria-live="polite"></div>
+      <ol id="paper-list" class="paper-list"></ol>
+    </section>
+  </main>
+  <aside id="reader" class="reader" hidden aria-label="论文阅读侧栏"><header><div><span class="eyebrow">原始文档</span><h2 id="reader-title"></h2></div><button id="expand-reader" class="secondary">放大阅读</button><button id="close-reader" class="secondary" aria-label="关闭原文">关闭 ×</button></header><div class="reader-tools"><button id="ask-selection" class="secondary" disabled>选中文字后提问</button><span id="reader-hint"></span></div><div id="reader-content"></div><footer id="reader-footer"></footer></aside>
+</body>
+</html>

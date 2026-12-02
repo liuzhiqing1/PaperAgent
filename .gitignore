@@ -1,0 +1,70 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venvs/
+.venv/
+.cache/
+.paperagent/
+.DS_Store
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.ssh/
+.aws/
+.azure/
+.kube/
+credentials*.json
+service-account*.json
+
+# Local state, logs, exports and backups
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db-*
+*.bak
+*.backup
+*.zip
+*.tar
+*.tar.gz
+logs/
+sessions/
+local-deploy/
+migration-history/
+.idea/
+.vscode/
+
+# Regenerable papers, indexes, and experiment outputs
+corpus/papers/
+corpus/chunks.jsonl
+corpus/faiss.index
+corpus/chunk_ids.json
+corpus/bm25.pkl
+corpus/acquisition_report.json
+corpus/papers_meta.jsonl
+corpus/index_manifest.json
+eval/results/
+eval/review/*/
+artifacts/
+
+# Local evaluation reports
+/docs/results.json
+/docs/sparse-query-results.json
+/docs/component-evaluation.json
+/docs/token-efficiency.json
+
+# Local validation outputs
+test-results.xml
+htmlcov/
+.coverage
+coverage.xml

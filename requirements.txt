@@ -1,0 +1,20 @@
+# Agent harness and model providers
+langgraph>=1.2.24,<2
+langgraph-checkpoint-sqlite>=3.1.3,<4
+anthropic>=0.40.0
+openai>=1.30.0
+httpx>=0.27.0
+rich>=13.0.0
+
+# Local web workspace
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.18,<1
+markdown-it-py>=3.0,<5
+
+# Paper extraction and hybrid retrieval
+pymupdf>=1.24.0
+faiss-cpu>=1.8.0
+sentence-transformers>=3.0.0
+rank-bm25>=0.2.2
+jieba>=0.42.1

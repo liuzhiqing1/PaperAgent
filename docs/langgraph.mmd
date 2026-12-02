@@ -1,0 +1,32 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	Guardrails(Guardrails)
+	NLU(NLU)
+	Retrieve(Retrieve)
+	Rerank(Rerank)
+	Reflect(Reflect)
+	Generate(Generate)
+	Memory(Memory)
+	__end__([<p>__end__</p>]):::last
+	Generate --> Memory;
+	Guardrails -. &nbsp;generate&nbsp; .-> Generate;
+	Guardrails -. &nbsp;nlu&nbsp; .-> NLU;
+	NLU -. &nbsp;reflect&nbsp; .-> Reflect;
+	NLU -. &nbsp;retrieve&nbsp; .-> Retrieve;
+	Reflect -. &nbsp;generate&nbsp; .-> Generate;
+	Reflect -. &nbsp;retrieve&nbsp; .-> Retrieve;
+	Rerank -. &nbsp;generate&nbsp; .-> Generate;
+	Rerank -. &nbsp;reflect&nbsp; .-> Reflect;
+	Retrieve -. &nbsp;generate&nbsp; .-> Generate;
+	Retrieve -. &nbsp;reflect&nbsp; .-> Reflect;
+	Retrieve -. &nbsp;rerank&nbsp; .-> Rerank;
+	__start__ --> Guardrails;
+	Memory --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
